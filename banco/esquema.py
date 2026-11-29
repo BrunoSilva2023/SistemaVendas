@@ -9,6 +9,8 @@ def criar_tabelas():
         nome TEXT NOT NULL,
         cnpj TEXT NOT NULL UNIQUE,
         endereco TEXT,
+        numero TEXT,
+        ddd TEXT,
         telefone TEXT,
         cep TEXT)
     """)

@@ -1,10 +1,10 @@
 from banco.conexao import conectar
 
-def inserir_loja(nome, cnpj, endereco, telefone, cep):
+def inserir_loja(nome, cnpj, cep, endereco,numero, ddd, telefone):
     conexao = conectar()
     conexao.execute(
-        "INSERT INTO lojas (nome, cnpj, endereco, telefone, cep) VALUES (?, ?, ?, ?, ?)", 
-        (nome, cnpj, endereco, telefone, cep)
+        "INSERT INTO lojas (nome, cnpj, cep, endereco, numero, ddd, telefone) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (nome, cnpj, cep, endereco, numero, ddd, telefone)
     )
     conexao.commit()
     conexao.close()

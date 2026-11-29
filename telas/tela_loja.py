@@ -1,4 +1,5 @@
 import customtkinter as ctk
+from servicos.loja_servico import cadastrar_loja
 
 class TelaLoja(ctk.CTkFrame):
     def __init__(self, master):
@@ -62,3 +63,35 @@ class TelaLoja(ctk.CTkFrame):
         )
         self.campo_telefone.pack(side="left", pady=10, padx=30)
 
+        self.botao_salvar = ctk.CTkButton(self, text="Cadastrar", width=160,
+         height=40, font=ctk.CTkFont(size=16), command=self.salvar)
+        self.botao_salvar.pack(pady=(10, 5), padx=30, anchor="w")
+
+        self.mensagem = ctk.CTkLabel(self, text="", font=ctk.CTkFont(size=16))
+        self.mensagem.pack(padx=30, anchor="w")
+
+    def salvar(self):
+        try:
+            cadastrar_loja(
+                self.campo_nome.get(),
+                self.campo_cnpj.get(),
+                self.campo_cep.get(),
+                self.campo_endereco.get(),
+                self.campo_numero.get(),
+                self.campo_ddd.get(),
+                self.campo_telefone.get()
+            )
+        except ValueError as erro:
+            self.mensagem.configure(text=str(erro), text_color="red")
+        else:
+            self.mensagem.configure(text="Loja cadastrada com sucesso!", text_color="green")
+            self.limpar_campos()
+            
+    def limpar_campos(self):
+        self.campo_nome.delete(0, "end")
+        self.campo_cnpj.delete(0, "end")
+        self.campo_cep.delete(0, "end")
+        self.campo_endereco.delete(0, "end")
+        self.campo_numero.delete(0, "end")
+        self.campo_ddd.delete(0, "end")
+        self.campo_telefone.delete(0, "end")
