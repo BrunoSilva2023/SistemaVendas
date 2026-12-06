@@ -7,7 +7,7 @@ janela.geometry("1024x700")
 janela.resizable(False, False)
 
 
-titulo = ctk.CTkLabel(janela, text="Bem-vindo ao Sistema de Vendas",font=ctk.CTkFont(size=25, weight="bold"))
+titulo = ctk.CTkLabel(janela, text="Bem-vindo(a) ao Sistema de Vendas",font=ctk.CTkFont(size=25, weight="bold"))
 titulo.pack(pady=(200, 30))
 
 campo_usuario = ctk.CTkEntry(janela, placeholder_text="Digite o usuário", width=300)
