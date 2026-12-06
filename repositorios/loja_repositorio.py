@@ -17,3 +17,14 @@ def buscar_loja():
     loja = cursor.fetchone()
     conexao.close()
     return loja
+
+def atualizar_loja(id_loja, nome, cnpj, cep, endereco, numero, ddd, telefone):
+    conexao = conectar()
+    conexao.execute(
+        "UPDATE lojas SET nome = ?, cnpj = ?, cep = ?, endereco = ?, "
+        "numero = ?, ddd = ?, telefone = ? WHERE id = ?"
+        , (nome, cnpj, cep, endereco, numero, ddd, telefone, id_loja)
+        
+    )
+    conexao.commit()
+    conexao.close()

@@ -1,5 +1,7 @@
+import re
+
 import customtkinter as ctk
-from servicos.loja_servico import cadastrar_loja
+from servicos.loja_servico import salvar_loja, obter_loja
 
 class TelaLoja(ctk.CTkFrame):
     def __init__(self, master):
@@ -69,10 +71,11 @@ class TelaLoja(ctk.CTkFrame):
 
         self.mensagem = ctk.CTkLabel(self, text="", font=ctk.CTkFont(size=16))
         self.mensagem.pack(padx=30, anchor="w")
+        self.carregar_loja()
 
     def salvar(self):
         try:
-            cadastrar_loja(
+            resultado = salvar_loja(
                 self.campo_nome.get(),
                 self.campo_cnpj.get(),
                 self.campo_cep.get(),
@@ -84,14 +87,28 @@ class TelaLoja(ctk.CTkFrame):
         except ValueError as erro:
             self.mensagem.configure(text=str(erro), text_color="red")
         else:
-            self.mensagem.configure(text="Loja cadastrada com sucesso!", text_color="green")
-            self.limpar_campos()
-            
-    def limpar_campos(self):
-        self.campo_nome.delete(0, "end")
-        self.campo_cnpj.delete(0, "end")
-        self.campo_cep.delete(0, "end")
-        self.campo_endereco.delete(0, "end")
-        self.campo_numero.delete(0, "end")
-        self.campo_ddd.delete(0, "end")
-        self.campo_telefone.delete(0, "end")
+            self.mensagem.configure(text=f"Loja {resultado} com sucesso!", text_color="green")
+            self.botao_salvar.configure(text="Salvar alterações")            
+
+## Fiquei com pena de excluir o bloco de código :(            
+##    def limpar_campos(self):
+##        self.campo_nome.delete(0, "end")
+##        self.campo_cnpj.delete(0, "end")
+##        self.campo_cep.delete(0, "end")
+##        self.campo_endereco.delete(0, "end")
+##        self.campo_numero.delete(0, "end")
+##        self.campo_ddd.delete(0, "end")
+##        self.campo_telefone.delete(0, "end")
+
+    def carregar_loja(self):
+        loja = obter_loja()
+        if loja is None:
+                return
+        self.campo_nome.insert(0, loja["nome"] or "")
+        self.campo_cnpj.insert(0, loja["cnpj"] or "")
+        self.campo_cep.insert(0, loja["cep"] or "")
+        self.campo_endereco.insert(0, loja["endereco"] or "")
+        self.campo_numero.insert(0, loja["numero"] or "")
+        self.campo_ddd.insert(0, loja["ddd"] or "")
+        self.campo_telefone.insert(0, loja["telefone"] or "")
+        self.botao_salvar.configure(text="Salvar alterações")

@@ -11,3 +11,4 @@ janela = ctk.CTk()
 janela.geometry("1024x700")
 TelaLoja(janela).pack(fill="both", expand=True)
 janela.mainloop()
+
