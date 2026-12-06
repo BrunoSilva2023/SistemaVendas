@@ -1,14 +1,12 @@
 import customtkinter as ctk
 from banco.esquema import criar_tabelas
-from telas.tela_loja import TelaLoja
+from telas.janela_principal import JanelaPrincipal
 
 criar_tabelas()
 
 ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("dark-blue")
+ctk.set_default_color_theme("blue")
 
-janela = ctk.CTk()
-janela.geometry("1024x700")
-TelaLoja(janela).pack(fill="both", expand=True)
-janela.mainloop()
+app = JanelaPrincipal()
+app.mainloop()
 

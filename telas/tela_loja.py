@@ -4,8 +4,13 @@ import customtkinter as ctk
 from servicos.loja_servico import salvar_loja, obter_loja
 
 class TelaLoja(ctk.CTkFrame):
-    def __init__(self, master):
+    def __init__(self, master, janela):
         super().__init__(master, fg_color="#1D1461")
+        self.janela = janela
+        botao_voltar = ctk.CTkButton(self, text="← Menu", width=100,
+                                     command=janela.mostrar_menu)
+        botao_voltar.pack(pady=(20, 0), padx=30, anchor="w")
+        
         titulo = ctk.CTkLabel(self, text="Cadastro da Loja",
                               font=ctk.CTkFont(size=22, weight="bold"))
         titulo.pack(pady=(30,20))
